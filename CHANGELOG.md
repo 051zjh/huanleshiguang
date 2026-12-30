@@ -18,6 +18,6 @@
 
 ---
 
-## 上游基线致谢
+## 致谢
 
-`1.2.0` 之前的基础能力（应用级本地 VPN + 本地 `127.0.0.1` SOCKS5 域名过滤、近期广告域名自学习、开屏跳过、红果金币红包挂件关闭及精确选集雏形）源自开源项目 **[净屏 (JingPing) v1.1.8](https://github.com/Goblin1024/jingping)**（MIT License）。
+感谢开源项目 **[净屏 (JingPing)](https://github.com/Goblin1024/jingping)**（MIT License）。

@@ -2,7 +2,7 @@
 
 免 Root、纯本机静默运行的 Android 短剧看片辅助工具，重点针对 **红果短剧**、**红果漫剧** 与 **番茄小说 / 短剧** 进行自动化去打扰与连播增强。
 
-> 本项目基于开源项目 **[净屏 (JingPing)](https://github.com/Goblin1024/jingping)**（MIT License）重构与深度演进，在此向原作者致谢。详细借鉴说明与架构差异见文末[致谢与开源借鉴](#致谢与开源借鉴)。
+> 本项目借鉴自开源项目 **[净屏 (JingPing)](https://github.com/Goblin1024/jingping)**（MIT License），在此向原作者致谢。
 
 ---
 
@@ -84,25 +84,10 @@ app/src/main/java/com/huanleshiguang/app/
 
 ---
 
-## 致谢与开源借鉴
+## 致谢
 
-本项目站在开源社区的肩膀上完成重构与开发，特此致谢：
-
-### 1. [净屏 (JingPing)](https://github.com/Goblin1024/jingping)（作者：[@Goblin1024](https://github.com/Goblin1024)，MIT License）
-
-「欢乐时光」沿用并重构自 **净屏 (JingPing) v1.1.8** 的核心基础能力，具体借鉴工作包括：
-- **本地应用级 VPN 广告过滤底座**：借鉴了 `VpnService` 按目标包名分流 + `tun2socks` 转交本机 `127.0.0.1` `Socks5Server` 的纯本地透明过滤架构，以及 DNS / HTTP `Host` / TLS `ClientHello` SNI 域名匹配与近期广告域名自学习机制（`DnsFilterVpnService`、`Socks5Server`、`DnsCodec`、`DnsRules`、`AdDomainLearner`）。
-- **无障碍去打扰基础管线**：借鉴了开屏跳过候选评分、摇一摇无触屏误跳返回、红果播放页金币红包挂件暂停关闭、倒计时幕布遮挡、精确选集模式及基于 Google ML Kit 的本地离线中文文字识别思路。
-
-在此基础上，「欢乐时光」完成了以下独立重构与核心能力研发：
-- **包名与工程重构**：独立包名命名空间 `com.huanleshiguang.app`，建立可离线回归的 JUnit 状态机测试体系（`LandscapeAdSkipperTest`）与按架构分包（`-PabiFilters=arm64-v8a` 体积减半）的正式签名构建流程，并锁定 Gradle Wrapper 官方 SHA-256 校验和。
-- **红果横屏自动连播引擎（`LandscapeAdSkipper`）**：从零实现并经多机型（OnePlus ColorOS / vivo OriginOS / Redmi HyperOS）真机验证的横屏集间广告绕过与续播状态机，解决了转屏动画期竞态、无控制栏连续多集播放集数自动校准、单帧集数闪现保活、无障碍点击失效手势坐标兜底及备案号文本干扰等真机难题。
-- **竖屏翻页时序重写**：修复了垂直 `ViewPager` 翻页动画期提前空滑丢手势及读秒归零后断链的问题。
-- **全新视觉与交互设计**：彻底重绘应用图标与主界面交互（暖白纸感配色、动画胶囊开关、应用字标卡片、折叠式排障面板与一键复制诊断轨迹）。
-
-### 2. 其他第三方开源与基础组件
-
-- **[xjasonlyu/tun2socks](https://github.com/xjasonlyu/tun2socks)** / Maven 封装 `com.ooimi.library:tun2socks:1.0.4`（Apache License 2.0，提供 TUN 至本地 SOCKS5 协议栈转换）
-- **Google ML Kit Text Recognition Chinese** `com.google.mlkit:text-recognition-chinese:16.0.1`（提供端侧离线中文 OCR）
+- **[净屏 (JingPing)](https://github.com/Goblin1024/jingping)**（[@Goblin1024](https://github.com/Goblin1024)，MIT License）
+- **[xjasonlyu/tun2socks](https://github.com/xjasonlyu/tun2socks)** / `com.ooimi.library:tun2socks:1.0.4`（Apache License 2.0）
+- **Google ML Kit Text Recognition Chinese** `com.google.mlkit:text-recognition-chinese:16.0.1`
 
 详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSE](LICENSE)。
