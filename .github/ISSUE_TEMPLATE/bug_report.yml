@@ -1,0 +1,41 @@
+name: Bug 报告
+description: 报告安装、无障碍跳过、横屏连播或本地域名过滤问题
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先查看 README 与现有 Issue。请勿上传包含个人账号、手机号的敏感信息。
+  - type: input
+    id: version
+    attributes:
+      label: 欢乐时光版本
+      placeholder: 1.2.1
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备型号与系统版本
+      placeholder: OnePlus PLR110 / Android 16
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: 目标短剧 App 与版本
+      placeholder: 红果短剧 7.3.6.32
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤与现象
+    validations:
+      required: true
+  - type: textarea
+    id: diag
+    attributes:
+      label: 诊断日志
+      description: 打开欢乐时光底部「高级选项与测试反馈」→ 点击「复制测试诊断日志」粘贴到此处。
+      render: text
